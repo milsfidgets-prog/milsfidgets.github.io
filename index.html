@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fidget Empire</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(-45deg, #ff9ae6, #9afff2, #ffd6a5, #bdb2ff);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      padding: 40px;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .calculator {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      display: inline-block;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      max-width: 450px;
+    }
+
+    .fidget-item {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    input {
+      width: 60px;
+      padding: 5px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 15px;
+      border: none;
+      background: hotpink;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .badge {
+      margin-top: 10px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧸 Fidget Empire Dashboard</h1>
+
+<div class="calculator" id="fidgetContainer"></div>
+
+<button onclick="calculatePower()">Calculate Empire Power</button>
+
+<h2 id="result"></h2>
+<div class="badge" id="badge"></div>
+
+<script>
+const fidgets = [
+  { name: "🟣 Pop-Its", value: 10 },
+  { name: "🌀 Spinners", value: 20 },
+  { name: "🎲 Cubes", value: 15 },
+  { name: "🔵 Simple Dimples", value: 8 },
+  { name: "🧩 Tangles", value: 12 },
+  { name: "🏀 Stress Balls", value: 6 },
+  { name: "♾ Infinity Cubes", value: 18 },
+  { name: "🧵 Marble Mesh", value: 7 },
+  { name: "🧸 Mochi Squishies", value: 6 },
+  { name: "🟢 NeeDoh", value: 9 },
+  { name: "🔗 Bike Chain", value: 14 },
+  { name: "🟡 Monkey Noodles", value: 5 }
+];
+
+const container = document.getElementById("fidgetContainer");
+
+fidgets.forEach((fidget, index) => {
+  const div = document.createElement("div");
+  div.className = "fidget-item";
+  div.innerHTML = `
+    <label>${fidget.name}</label>
+    <input type="number" id="fidget${index}" min="0" value="0">
+  `;
+  container.appendChild(div);
+});
+
+function calculatePower() {
+  let total = 0;
+
+  fidgets.forEach((fidget, index) => {
+    let amount = parseInt(document.getElementById(`fidget${index}`).value) || 0;
+    total += amount * fidget.value;
+  });
+
+  let rank = "";
+  let badge = "";
+
+  if (total < 100) {
+    rank = "Fidget Rookie 🐣";
+    badge = "🔓 Bronze Collector";
+  } 
+  else if (total < 300) {
+    rank = "Focus Master 🌀";
+    badge = "🥈 Silver Spinner";
+  } 
+  else {
+    rank = "Ultimate Fidget Legend 👑";
+    badge = "🥇 Golden Pop-It Overlord";
+  }
+
+  document.getElementById("result").innerText =
+    "Empire Power: " + total + " | Rank: " + rank;
+
+  document.getElementById("badge").innerText = badge;
+}
+</script>
+
+</body>
+</html>
